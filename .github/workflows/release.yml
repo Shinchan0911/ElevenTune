@@ -1,0 +1,41 @@
+name: Release
+
+# Tạo tag (ví dụ: git tag v0.1.0 && git push origin v0.1.0) → GitHub build bộ cài Windows
+# và tạo một bản Release nháp kèm file .exe. Kiểm tra lại rồi bấm "Publish release".
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: ElevenTune ${{ github.ref_name }}
+          releaseBody: |
+            Tải `ElevenTune_*_x64-setup.exe` bên dưới và chạy để cài (Windows 10/11 64-bit).
+            Bộ cài chưa ký số: nếu SmartScreen cảnh báo, bấm "More info" → "Run anyway".
+
+            Download `ElevenTune_*_x64-setup.exe` below (Windows 10/11 64-bit). The installer is not signed yet:
+            if SmartScreen warns you, click "More info" → "Run anyway".
+          releaseDraft: true
+          prerelease: false

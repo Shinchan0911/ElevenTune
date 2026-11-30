@@ -1,0 +1,51 @@
+[package]
+name = "eleventune"
+version = "0.1.0"
+description = "ElevenTune — điều khiển dongle USB-C chạy firmware JA11"
+authors = ["ElevenTune"]
+license = "MIT"
+repository = ""
+edition = "2024"
+rust-version = "1.92"
+
+[lib]
+name = "eleventune_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.13.0", features = ["tray-icon"] }
+# Chỉ 1 phiên bản chạy; mở lần 2 → hiện cửa sổ đang có.
+tauri-plugin-single-instance = "2"
+tauri-plugin-log = "2"
+# USB HID. Windows: backend native (hid.dll), không cần driver thêm.
+hidapi = "2.6"
+
+# Hộp thoại "Save as" (xuất preset, HID log). Chỉ Windows, không kèm GTK.
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.18", default-features = false }
+# Khởi động cùng Windows (HKCU\...\Run).
+winreg = "0.55"
+# Ô "Đang phát": Windows Media Session + mức âm thanh WASAPI (cùng phiên bản crate windows mà Tauri đang dùng).
+windows = { version = "0.62", features = [
+  "Foundation",
+  "Media_Control",
+  "Storage_Streams",
+  "Win32_Media_Audio",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_System_Com",
+] }
+windows-future = "0.3"
+
+# Bản phát hành gọn, ít RAM.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

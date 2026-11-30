@@ -1,0 +1,35 @@
+ElevenTune
+Dự án độc lập, không liên kết với FiiO/JadeAudio.
+"FiiO", "JadeAudio", "JA11", "KTMicro", "JCally" là nhãn hiệu của chủ sở hữu tương ứng; chỉ được
+nhắc tới để mô tả khả năng tương thích.
+
+Mã nguồn bên thứ ba / nguồn tham khảo
+-------------------------------------
+
+devicePEQ — Copyright 2024 Jerome O'Flaherty — 0BSD (xem LICENSE-devicePEQ.txt)
+  https://github.com/jeromeof/devicePEQ
+  Hằng số lệnh, khung gói tin, mã hoá giá trị và trình tự đọc/ghi FiiO trong
+  src/drivers/fiioJa11/ được port từ devicePEQ/fiioUsbHidHandler.js.
+
+ja11-eq — Copyright (c) 2026 JA11 EQ contributors — 0BSD
+  https://github.com/faxesystem/ja11-eq
+  Tham khảo hành vi JA11: await lệnh save, "EQ off" = preset 4, độ lệch 12 dB của pregain.
+
+Contour — Chronosauros — Apache License 2.0
+  https://github.com/Chronosauros/contour
+  Tham khảo số liệu đo trên JA11 (devices/fiio-ja11.json): lệnh âm lượng/mic/UAC/firmware,
+  CRC-8/MAXIM, thời gian rời USB khi save. Không sao chép mã nguồn.
+
+ja11-config — Ircama — EUPL-1.2
+  https://github.com/Ircama/ja11-config
+  Chỉ đọc để đối chiếu. Không sao chép mã nguồn; không port phần boot/flash.
+
+AutoEq — Copyright (c) 2018-2022 Jaakko Pasanen — MIT
+  https://github.com/jaakkopasanen/AutoEq
+  Danh sách tai nghe, số đo và đường mục tiêu được tải trực tiếp từ GitHub của AutoEq khi người dùng
+  dùng công cụ AutoEQ; ElevenTune không kèm dữ liệu này. Số đo thuộc về người đo (oratory1990, crinacle,
+  Rtings, Innerfidelity, …).
+
+"Funkorama" — Kevin MacLeod (incompetech.com) — Creative Commons Attribution 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Bài mẫu của công cụ "EQ theo sở thích", phát trực tuyến từ incompetech.com (không đóng gói trong app).
