@@ -121,8 +121,10 @@
     loop
     preload="auto"
     onplay={() => (playing = true)}
-    onpause={() => (playing = false)}
-    onerror={() => (audioError = true)}
+    onpause={() => ((playing = false), (loadingAudio = false))}
+    onwaiting={() => (loadingAudio = true)}
+    onplaying={() => ((loadingAudio = false), (audioError = false))}
+    onerror={() => ((audioError = true), (loadingAudio = false))}
   ></audio>
   {#if st}
     <div class="track">

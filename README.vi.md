@@ -11,18 +11,28 @@ Tương thích firmware FiiO JA11 (USB `2972:0102`) — gồm JA11 chính hãng 
 
 <table>
   <tr>
-    <td><img src="docs/images/autoeq.png" alt="AutoEQ"></td>
-    <td><img src="docs/images/presets.png" alt="Preset"></td>
+    <td><img src="docs/images/autoeq.png" alt="autoeq"></td>
+    <td><img src="docs/images/presets.png" alt="presets"></td>
   </tr>
   <tr>
     <td align="center"><b>AutoEQ</b> — kho AutoEq, mục tiêu Harman / tai nghe khác</td>
     <td align="center"><b>Preset</b> — lưu, nhập, chia sẻ, đổi nhanh từ khay</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/device.png" alt="Thiết bị"></td>
+    <td><img src="docs/images/taste.png" alt="taste"></td>
+    <td><img src="docs/images/taste-done.png" alt="taste-done"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><b>Thiết bị</b> — âm lượng phần cứng, mic, UAC, thông tin firmware</td>
+    <td align="center"><b>EQ theo sở thích</b> — 9 lượt nghe A/B</td>
+    <td align="center"><b>EQ theo sở thích</b> — EQ của bạn, dùng hoặc lưu</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/device.png" alt="device"></td>
+    <td><img src="docs/images/settings.png" alt="settings"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Thiết bị</b> — âm lượng phần cứng, mic, UAC, firmware</td>
+    <td align="center"><b>Cài đặt</b> — ngôn ngữ, khởi động cùng Windows, chế độ nhà phát triển</td>
   </tr>
 </table>
 

@@ -12,18 +12,28 @@ KT02H20 dongles cross-flashed with JA11 firmware.
 
 <table>
   <tr>
-    <td><img src="docs/images/autoeq.png" alt="AutoEQ"></td>
-    <td><img src="docs/images/presets.png" alt="Presets"></td>
+    <td><img src="docs/images/autoeq.png" alt="autoeq"></td>
+    <td><img src="docs/images/presets.png" alt="presets"></td>
   </tr>
   <tr>
     <td align="center"><b>AutoEQ</b> — AutoEq database, Harman or any-headphone targets</td>
     <td align="center"><b>Presets</b> — save, import, share, switch from the tray</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/device.png" alt="Device"></td>
+    <td><img src="docs/images/taste.png" alt="taste"></td>
+    <td><img src="docs/images/taste-done.png" alt="taste-done"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><b>Device</b> — hardware volume, mic, UAC mode, firmware info</td>
+    <td align="center"><b>Personal EQ</b> — 9 rounds of A/B listening</td>
+    <td align="center"><b>Personal EQ</b> — your EQ, ready to use or save</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/device.png" alt="device"></td>
+    <td><img src="docs/images/settings.png" alt="settings"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Device</b> — hardware volume, mic, UAC, firmware info</td>
+    <td align="center"><b>Settings</b> — language, start with Windows, developer mode</td>
   </tr>
 </table>
 

@@ -86,7 +86,7 @@ Chạy bản phát triển `npm run tauri dev`, hoặc cài file `src-tauri/targ
 
 ### E1. Không cần thiết bị
 1. Bật **Chế độ thử nghiệm** → nút **HID Log** xuất hiện ở thanh trên → bấm: panel mở ở dưới, chưa có gói.
-2. **Nhập file…** → chọn `docs/samples/ja11-sample-capture.json` → chuyển sang tab **File**, thấy các mốc (dải xanh),
+2. **Nhập file…** → chọn `src/devtools/fixtures/ja11-sample-capture.json` → chuyển sang tab **File**, thấy các mốc (dải xanh),
    gói TX/RX có giải mã (ví dụ "REPLY 0x0B Phiên bản firmware 2.20", band PEQ, pregain "thanh ghi … → thực …").
 3. Bật **Chỉ lệnh chưa biết** → chỉ còn mốc và các gói màu cam/vàng/đỏ (trong file mẫu: `0x42` chưa biết, `0x20` gợi ý).
 4. Bấm **JSON**, **TXT**, **MD** → tải được 3 file; mở file MD thấy bảng Markdown.

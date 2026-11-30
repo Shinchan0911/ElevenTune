@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatMarkdown, formatText, parseCapture, parseHex, toCapture, type LogEntry } from './hidLog';
 import { describeFiioEntry } from '../drivers/fiioJa11/describe';
-import sampleCapture from '../../docs/samples/ja11-sample-capture.json?raw';
+import sampleCapture from './fixtures/ja11-sample-capture.json?raw';
 
 const sample: LogEntry[] = [
   { t: 0, dir: 'mark', label: 'Đọc firmware' },
@@ -74,7 +74,7 @@ describe('giải mã JA11', () => {
   });
 });
 
-describe('file mẫu docs/samples', () => {
+describe('file capture mẫu', () => {
   it('ja11-sample-capture.json đọc được và giải mã đúng', () => {
     const { entries } = parseCapture(sampleCapture);
     const summaries = entries.map((e) => describeFiioEntry(e));

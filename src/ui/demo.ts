@@ -60,7 +60,29 @@ export async function runDemo(view: string, lang: string | null) {
   await presets.apply(first, { stay: true });
   await until(() => presets.currentId === first.id);
 
-  if (view === 'autoeq' || view === 'taste') {
+  if (view === 'tools' || view === 'settings') {
+    app.tab = view;
+    return;
+  }
+  if (view === 'taste' || view === 'taste-done') {
+    app.tab = 'tools';
+    await sleep(300);
+    document.querySelectorAll<HTMLButtonElement>('.tcard')[0]?.click();
+    await sleep(300);
+    document.querySelector<HTMLButtonElement>('.intro .btn.primary')?.click();
+    await until(() => !!document.querySelector('.choices'));
+    // Ảnh chụp: không chờ tải bài mẫu qua mạng — giả như đã phát.
+    document.querySelector('audio')?.dispatchEvent(new Event('playing'));
+    const rounds = view === 'taste' ? 3 : 9;
+    for (let i = 0; i < rounds; i++) {
+      const btns = document.querySelectorAll<HTMLButtonElement>('.choices .btn');
+      btns[i % 2 === 0 ? 0 : 2]?.click();
+      await sleep(250);
+    }
+    if (view === 'taste') document.querySelectorAll<HTMLButtonElement>('.ab .side')[1]?.click();
+    return;
+  }
+  if (view === 'autoeq') {
     app.tab = 'tools';
     await sleep(300);
     [...document.querySelectorAll<HTMLButtonElement>('.tcard')][view === 'autoeq' ? 1 : 0]?.click();
