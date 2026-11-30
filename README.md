@@ -7,6 +7,25 @@ Tương thích firmware FiiO JA11 (USB `2972:0102`) — gồm JA11 chính hãng 
 
 > Dự án độc lập, không liên kết với FiiO/JadeAudio. ElevenTune **không** flash firmware, không kèm file firmware hay công cụ flash.
 
+![Equalizer](docs/images/eq.png)
+
+<table>
+  <tr>
+    <td><img src="docs/images/autoeq.png" alt="AutoEQ"></td>
+    <td><img src="docs/images/presets.png" alt="Preset"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>AutoEQ</b> — kho AutoEq, mục tiêu Harman / tai nghe khác</td>
+    <td align="center"><b>Preset</b> — lưu, nhập, chia sẻ, đổi nhanh từ khay</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/device.png" alt="Thiết bị"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Thiết bị</b> — âm lượng phần cứng, mic, UAC, thông tin firmware</td>
+  </tr>
+</table>
+
 ## Tải về
 
 Vào mục [**Releases**](../../releases) → tải `ElevenTune_x.y.z_x64-setup.exe` → chạy để cài.

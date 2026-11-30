@@ -281,8 +281,10 @@
   }
 
   // ---------------------------------------------------------------- đồ thị
-  const W = 800;
-  const H = 400;
+  // Đồ thị vẽ theo đúng kích thước khung (không co giãn) → chữ trên trục luôn rõ.
+  let gw = $state(800);
+  const W = $derived(Math.max(240, gw - 44));
+  const H = 340;
   const X_TICKS = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
   const xOf = (f: number) => (Math.log10(f / 20) / 3) * W;
   const yRange = $derived.by(() => {
@@ -395,8 +397,8 @@
         </label>
         <button class="btn primary small" disabled={!bands.length || !presets.canApply} onclick={apply}>{t('pre.apply')}</button>
       </div>
-      <div class="gwrap">
-        <svg class="chart" viewBox="-34 -8 {W + 44} {H + 30}" aria-hidden="true">
+      <div class="gwrap" bind:clientWidth={gw}>
+        <svg class="chart" width={W + 44} height={H + 30} viewBox="-34 -8 {W + 44} {H + 30}" aria-hidden="true">
           {#each yTicks as v (v)}
             <line x1="0" x2={W} y1={yOf(v)} y2={yOf(v)} class="grid" />
             <text x="-8" y={yOf(v) + 4} class="tick" text-anchor="end">{v}</text>
@@ -639,16 +641,13 @@
     cursor: pointer;
   }
   .gwrap {
-    display: flex;
-    gap: 12px;
+    display: grid;
+    gap: 10px;
     min-width: 0;
+    align-content: start;
   }
   .chart {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-    height: auto;
-    max-height: 460px;
+    display: block;
   }
   .grid {
     stroke: var(--line);
@@ -665,9 +664,10 @@
     vector-effect: non-scaling-stroke;
   }
   .legend {
-    display: grid;
-    align-content: center;
-    gap: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
     font-size: 12px;
     color: var(--text-dim);
     white-space: nowrap;

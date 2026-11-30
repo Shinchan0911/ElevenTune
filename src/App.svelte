@@ -32,6 +32,11 @@
   onMount(() => {
     void app.onDevicesChanged();
     if (import.meta.env.DEV) Object.assign(window, { __etMock: () => void app.connectMock(), __et: { app, presets } });
+    if (import.meta.env.DEV) {
+      const q = new URLSearchParams(location.search);
+      const demo = q.get('demo');
+      if (demo) void import('./ui/demo').then((m) => m.runDemo(demo, q.get('lang')));
+    }
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       if (app.saving) e.preventDefault();
     };
