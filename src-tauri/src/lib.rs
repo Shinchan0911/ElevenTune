@@ -131,6 +131,28 @@ fn tray_set_menu(app: AppHandle, labels: TrayLabels, presets: Vec<TrayPreset>, a
     Ok(())
 }
 
+/// Mở trang của dự án trên GitHub bằng trình duyệt mặc định. Chỉ cho phép đúng repo của ElevenTune.
+#[tauri::command]
+fn open_url(url: String) -> Result<(), String> {
+    const REPO: &str = "https://github.com/Shinchan0911/ElevenTune";
+    if !(url == REPO || url.starts_with(&format!("{REPO}/"))) {
+        return Err("Liên kết không được phép.".to_string());
+    }
+    #[cfg(windows)]
+    {
+        std::process::Command::new("rundll32")
+            .args(["url.dll,FileProtocolHandler", &url])
+            .spawn()
+            .map(|_| ())
+            .map_err(|e| format!("Không mở được trình duyệt: {e}"))
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = url;
+        Err("Chỉ hỗ trợ Windows.".to_string())
+    }
+}
+
 #[tauri::command]
 fn set_close_to_tray(enabled: bool) {
     CLOSE_TO_TRAY.store(enabled, Ordering::Relaxed);
@@ -238,6 +260,7 @@ pub fn run() {
             autostart_set,
             set_close_to_tray,
             tray_set_menu,
+            open_url,
             app_exit,
             media::media_get,
             media::media_control,

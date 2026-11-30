@@ -375,5 +375,7 @@
   "aeq.hpPh": "Choose or search headphones…",
   "aeq.tgPh": "Choose or search a target…",
   "aeq.std": "Standard",
-  "dev.autoRetry": "The app will retry automatically."
+  "dev.autoRetry": "The app will retry automatically.",
+  "about.releases": "Releases",
+  "about.issues": "Report a bug"
 }

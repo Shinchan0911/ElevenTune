@@ -1,5 +1,7 @@
 <script lang="ts">
   import { app } from '../app.svelte';
+  import { ISSUES_URL, openLink, RELEASES_URL, REPO_URL } from '../links';
+  import Icon from '../components/Icon.svelte';
   import { desktop } from '../desktop.svelte';
   import { i18n, LOCALES, setLocale, t } from '../../i18n/index.svelte';
   import { clampFactor, FREQ_FACTOR_DEFAULT, FREQ_FACTOR_MAX, FREQ_FACTOR_MIN, FREQ_FACTOR_PRESETS } from '../../profiles/deviceSettings';
@@ -106,8 +108,13 @@
   </section>
 
   <section class="card about">
-    <div class="card-head"><h2>{t('about.title')}</h2><span class="faint small">v0.1.0</span></div>
+    <div class="card-head"><h2>{t('about.title')}</h2><span class="faint small">v{__APP_VERSION__}</span></div>
     <p>{t('about.body')}</p>
+    <div class="row links">
+      <button class="btn small" onclick={() => openLink(REPO_URL)}><Icon name="github" size={16} />GitHub</button>
+      <button class="btn small" onclick={() => openLink(RELEASES_URL)}><Icon name="download" size={16} />{t('about.releases')}</button>
+      <button class="btn small ghost" onclick={() => openLink(ISSUES_URL)}>{t('about.issues')}</button>
+    </div>
     <p class="dim small">{t('about.credits')}</p>
     <p class="small">{t('footer.independent')}</p>
     <div><button class="btn small" onclick={() => (app.showGuide = true)}>{t('conn.guideLink')}</button></div>
@@ -136,6 +143,10 @@
   .about {
     display: grid;
     gap: 8px;
+  }
+  .links {
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .about .card-head {
     margin-bottom: 4px;

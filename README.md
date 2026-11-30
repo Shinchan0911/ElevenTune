@@ -1,122 +1,110 @@
 # ElevenTune
 
-**English below ↓**
+**English** · [Tiếng Việt](README.vi.md)
 
-App Windows điều khiển dongle USB-C chạy firmware JA11: EQ 5 band, AutoEQ, EQ theo sở thích, âm lượng, mic, UAC.
-Tương thích firmware FiiO JA11 (USB `2972:0102`) — gồm JA11 chính hãng và dongle KT02H20 đã cross-flash firmware JA11.
+A Windows app for USB-C dongles running **JA11 firmware**: 5-band parametric EQ, AutoEQ, A/B preference tuning,
+hardware volume, mic and UAC mode. Compatible with FiiO JA11 firmware (USB `2972:0102`) — genuine JA11 dongles and
+KT02H20 dongles cross-flashed with JA11 firmware.
 
-> Dự án độc lập, không liên kết với FiiO/JadeAudio. ElevenTune **không** flash firmware, không kèm file firmware hay công cụ flash.
+> Independent project, not affiliated with FiiO/JadeAudio. ElevenTune **never** flashes firmware and ships no firmware or flashing tools.
 
 ![Equalizer](docs/images/eq.png)
 
 <table>
   <tr>
     <td><img src="docs/images/autoeq.png" alt="AutoEQ"></td>
-    <td><img src="docs/images/presets.png" alt="Preset"></td>
+    <td><img src="docs/images/presets.png" alt="Presets"></td>
   </tr>
   <tr>
-    <td align="center"><b>AutoEQ</b> — kho AutoEq, mục tiêu Harman / tai nghe khác</td>
-    <td align="center"><b>Preset</b> — lưu, nhập, chia sẻ, đổi nhanh từ khay</td>
+    <td align="center"><b>AutoEQ</b> — AutoEq database, Harman or any-headphone targets</td>
+    <td align="center"><b>Presets</b> — save, import, share, switch from the tray</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/images/device.png" alt="Thiết bị"></td>
+    <td colspan="2"><img src="docs/images/device.png" alt="Device"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><b>Thiết bị</b> — âm lượng phần cứng, mic, UAC, thông tin firmware</td>
+    <td colspan="2" align="center"><b>Device</b> — hardware volume, mic, UAC mode, firmware info</td>
   </tr>
 </table>
 
-## Tải về
+## Download
 
-Vào mục [**Releases**](../../releases) → tải `ElevenTune_x.y.z_x64-setup.exe` → chạy để cài.
+Go to [**Releases**](https://github.com/Shinchan0911/ElevenTune/releases), download `ElevenTune_x.y.z_x64-setup.exe` and run it.
 
-- Cần Windows 10/11 64-bit (WebView2 có sẵn trên Windows 11; Windows 10 bộ cài tự tải nếu thiếu).
-- Bộ cài chưa được ký số nên Windows SmartScreen có thể cảnh báo "Windows protected your PC" → bấm **More info → Run anyway**.
+- Windows 10/11, 64-bit. WebView2 is built into Windows 11; on Windows 10 the installer fetches it if missing.
+- The installer is not code-signed yet, so SmartScreen may show "Windows protected your PC" — click **More info → Run anyway**.
 
-## Tính năng
+## Features
 
-- **Equalizer:** 5 band PEQ (Peak, Low/High shelf, Low/High pass), kéo trên đồ thị, hoàn tác/làm lại, so sánh A/B, tự chống méo.
-  Chỉnh là nghe ngay (RAM); bấm **Lưu vào DAC** để giữ khi rút dongle.
-- **Preset:** lưu, nhập file AutoEQ / Equalizer APO / JSON, chia sẻ bằng mã, đổi nhanh từ menu khay (chuột phải biểu tượng).
-- **AutoEQ:** chọn tai nghe trong kho [AutoEq](https://github.com/jaakkopasanen/AutoEq) (~8.800 bản đo) hoặc file CSV của bạn,
-  chọn mục tiêu (Harman, Diffuse field…, hay một tai nghe khác), tinh chỉnh bass/treble/độ nghiêng… → 5 band PEQ.
-- **EQ theo sở thích:** nghe A/B 9 lượt, app tạo EQ hợp tai bạn.
-- **Thiết bị:** âm lượng phần cứng, mic, chế độ UAC 1.0/2.0, thông tin firmware; tự đồng bộ với DAC.
-- **Đang phát:** bài đang phát trên máy (Spotify, Apple Music, YouTube…), nút điều khiển, vạch mức âm L/R.
-- Khởi động cùng Windows (ẩn ở khay hoặc hiện cửa sổ), thu xuống khay, chỉ chạy một bản. Thoát app → DAC trở lại EQ lúc mở app.
-- Tiếng Việt / English (thêm ngôn ngữ: xem bên dưới).
+- **Equalizer** — 5 PEQ bands (peak, low/high shelf, low/high pass), drag on the graph, undo/redo, A/B compare, clip protection.
+  Changes are heard instantly (RAM); press **Save to DAC** to keep them after unplugging.
+- **Presets** — save your own, import AutoEQ / Equalizer APO / JSON files, share via a code, switch instantly from the tray menu.
+- **AutoEQ** — pick your headphones from the [AutoEq](https://github.com/jaakkopasanen/AutoEq) database (~8,800 measurements)
+  or load your own CSV, choose a target (Harman, diffuse field… or another headphone), fine-tune bass/treble/tilt/smoothing,
+  get 5 PEQ bands.
+- **Preference tuning** — 9 rounds of A/B listening; the app builds an EQ that suits your ears.
+- **Device** — hardware volume, mic, UAC 1.0/2.0, firmware info; stays in sync with the DAC automatically.
+- **Now playing** — what's playing on your PC (Spotify, Apple Music, YouTube…), media controls and an L/R level meter.
+- Start with Windows (hidden in the tray or with the window), minimize to tray, single instance.
+  Quitting the app returns the DAC to the EQ it had before.
+- English and Vietnamese UI — adding a language is just one JSON file (see below).
 
-## An toàn
+## Safety
 
-- Không bao giờ flash firmware, không gửi lệnh boot/flash.
-- Không tự tăng âm lượng. Mọi giá trị được kẹp theo giới hạn của thiết bị trước khi gửi.
-- Đổi mic/UAC luôn hỏi xác nhận. Firmware chưa kiểm thử → chế độ chỉ đọc.
-- Thiết bị không chạy firmware JA11 → không gửi lệnh nào.
+- Never flashes firmware and never sends boot/flash commands.
+- Never raises the volume on its own; every value is clamped to the device limits before it is sent.
+- Mic and UAC changes always ask for confirmation. Untested firmware versions open in read-only mode.
+- Devices that are not running JA11 firmware receive no commands at all.
 
-## Build từ mã nguồn
+## Build from source
 
-Cần Node 22+, Rust stable, Visual Studio Build Tools (C++), WebView2.
+Requires Node 22+, Rust stable, Visual Studio Build Tools (C++) and WebView2.
 
 ```powershell
 npm install
-npm run tauri dev      # chạy bản phát triển
-npm run tauri build    # tạo bộ cài: src-tauri/target/release/bundle/nsis/
-npm run check          # kiểm tra kiểu
-npm test               # test TypeScript
+npm run tauri dev      # development build
+npm run tauri build    # installer in src-tauri/target/release/bundle/nsis/
+npm run check          # type check
+npm test               # TypeScript tests
 cargo test --manifest-path src-tauri/Cargo.toml --lib
 ```
 
-Không có dongle: chạy `npm run dev`, mở http://localhost:5173 rồi gõ `__etMock()` trong console để dùng thiết bị mô phỏng (chỉ có ở bản dev).
+No dongle? Run `npm run dev`, open http://localhost:5173 and call `__etMock()` in the console to use the simulated device
+(dev builds only). `?demo=eq|presets|device|autoeq&lang=en` opens a page with sample data — that's how the screenshots are made.
 
-### Cấu trúc
+### Project layout
 
 ```
 src/
   transport/  HID: Tauri (desktop) / WebHID (web)
-  drivers/    driver JA11 (khung lệnh, mã hoá EQ), thiết bị mô phỏng
-  dsp/        biquad, đáp tần, AutoEQ, A/B theo sở thích
-  presets/    định dạng, lưu trữ, chia sẻ
-  i18n/lang/  file ngôn ngữ JSON
-  ui/         trạng thái + giao diện Svelte 5
-src-tauri/    Rust: hidapi, khay, khởi động cùng Windows, Windows Media / WASAPI
-docs/         giao thức JA11, hướng dẫn test
+  drivers/    JA11 driver (frames, EQ encoding), simulated device
+  dsp/        biquads, frequency response, AutoEQ, A/B preference tuning
+  presets/    formats, storage, share codes
+  i18n/lang/  language files (JSON)
+  ui/         state + Svelte 5 UI
+src-tauri/    Rust: hidapi, tray, start with Windows, Windows Media / WASAPI
+docs/         JA11 protocol notes, manual test guide
 ```
 
-### Thêm ngôn ngữ
+### Adding a language
 
-Chép `src/i18n/lang/en.json` thành `<mã>.json` (ví dụ `ja.json`), sửa `"_name"` và dịch các chuỗi, giữ nguyên `{tham_số}`.
-App tự nhận ngôn ngữ mới. `npm test` kiểm tra đủ khoá.
+Copy `src/i18n/lang/en.json` to `<code>.json` (e.g. `ja.json`), set `"_name"`, translate the strings and keep the
+`{placeholders}`. The app picks it up automatically; `npm test` checks that no key is missing.
 
-## Giấy phép và ghi công
+## Contributing
 
-Mã nguồn ElevenTune: [MIT](LICENSE). Mã và tài liệu bên thứ ba: xem [NOTICE](NOTICE).
+Bug reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). For device issues, enable
+**Settings → Developer mode → HID Logger**, export the log and attach it to the issue.
 
-- Giao thức dựa trên [devicePEQ](https://github.com/jeromeof/devicePEQ) (0BSD); tham khảo [ja11-eq](https://github.com/faxesystem/ja11-eq),
-  [ja11-config](https://github.com/Ircama/ja11-config), [Contour](https://github.com/Chronosauros/contour).
-- Dữ liệu AutoEQ tải trực tiếp từ dự án [AutoEq](https://github.com/jaakkopasanen/AutoEq) (MIT) khi bạn dùng công cụ; app không kèm dữ liệu đo.
-  Số đo thuộc về người đo (oratory1990, crinacle, Rtings…).
-- Bài mẫu công cụ A/B: "Funkorama" — Kevin MacLeod ([incompetech.com](https://incompetech.com)), CC BY 4.0, phát trực tuyến.
+## License and credits
 
-"FiiO", "JadeAudio", "JA11", "KTMicro" là nhãn hiệu của chủ sở hữu tương ứng, chỉ nhắc tới để mô tả khả năng tương thích.
+ElevenTune is released under the [MIT License](LICENSE). Third-party notices: [NOTICE](NOTICE).
 
----
+- The JA11 protocol is based on [devicePEQ](https://github.com/jeromeof/devicePEQ) (0BSD), with reference to
+  [ja11-eq](https://github.com/faxesystem/ja11-eq), [ja11-config](https://github.com/Ircama/ja11-config) and
+  [Contour](https://github.com/Chronosauros/contour).
+- AutoEQ data is downloaded on demand from the [AutoEq](https://github.com/jaakkopasanen/AutoEq) project (MIT); no measurement
+  data is bundled. Measurements belong to their authors (oratory1990, crinacle, Rtings…).
+- Preference-tuning sample track: "Funkorama" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), CC BY 4.0, streamed.
 
-## English
-
-Windows app for USB-C dongles running JA11 firmware: 5-band EQ, AutoEQ, preference-based A/B tuning, volume, mic and UAC.
-Compatible with FiiO JA11 firmware (USB `2972:0102`), including genuine JA11 and KT02H20 dongles cross-flashed with JA11 firmware.
-
-> Independent project, not affiliated with FiiO/JadeAudio. ElevenTune **never** flashes firmware and ships no firmware or flashing tools.
-
-**Download:** grab `ElevenTune_x.y.z_x64-setup.exe` from [Releases](../../releases). The installer is not code-signed yet, so SmartScreen may warn you —
-click **More info → Run anyway**.
-
-**Features:** 5-band PEQ with graph editing, undo/redo, A/B and clip protection · presets (AutoEQ / Equalizer APO / JSON import, share codes,
-tray quick switch) · AutoEQ from ~8,800 AutoEq measurements or your own CSV, with Harman/Diffuse-field/any-headphone targets ·
-A/B preference tuning · hardware volume, mic, UAC mode · now-playing card with L/R meter · start with Windows, tray, single instance ·
-Vietnamese and English UI.
-
-**Build:** see the commands above (Node 22+, Rust stable, VS Build Tools, WebView2). **Add a language:** copy
-`src/i18n/lang/en.json` to `<code>.json`, set `"_name"`, translate, keep `{placeholders}`.
-
-**License:** [MIT](LICENSE). Third-party notices: [NOTICE](NOTICE).
+"FiiO", "JadeAudio", "JA11" and "KTMicro" are trademarks of their respective owners and are mentioned only to describe compatibility.

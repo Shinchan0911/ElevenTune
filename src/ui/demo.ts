@@ -8,26 +8,49 @@ import { newId } from '../presets/model';
 import { setLocale } from '../i18n/index.svelte';
 import { app } from './app.svelte';
 import { presets } from './presets.svelte';
+import { media } from './media.svelte';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const pk = (freq: number, gain: number, q: number, type: Band['type'] = 'PK'): Band => ({ type, freq, gain, q, enabled: true });
 
-const DEMO: { name: string; description: string; pregain: number; bands: Band[] }[] = [
-  { name: 'Moondrop Chu 2 (AutoEQ)', description: 'Mục tiêu: Harman in-ear 2019', pregain: -4.2, bands: [pk(105, 3.5, 0.7, 'LS'), pk(170, -2.5, 0.6), pk(660, 1.6, 1.2), pk(6200, 4, 2.2), pk(10000, -3, 0.7, 'HS')] },
-  { name: 'Gaming', description: 'Tiếng bước chân rõ, bass gọn', pregain: -4, bands: [pk(80, -2, 0.7, 'LS'), pk(250, -1.5, 1), pk(2000, 2.5, 1.2), pk(4500, 4, 1.5), pk(9000, 2, 0.7, 'HS')] },
-  { name: 'Xem phim', description: 'Thoại rõ, bass sâu', pregain: -5, bands: [pk(60, 5, 0.7, 'LS'), pk(300, -1, 1), pk(1500, 2, 1), pk(3500, 1.5, 1.4), pk(10000, 1, 0.7, 'HS')] },
-  { name: 'Ấm áp', description: 'Bớt chói khi nghe lâu', pregain: -3, bands: [pk(120, 3, 0.7, 'LS'), pk(500, 1, 1), pk(3000, -1.5, 1.2), pk(6500, -2.5, 2), pk(9000, -2, 0.7, 'HS')] },
-];
+type DemoPreset = { name: string; description: string; pregain: number; bands: Band[] };
+const BANDS = {
+  chu2: [pk(105, 3.5, 0.7, 'LS'), pk(170, -2.5, 0.6), pk(660, 1.6, 1.2), pk(6200, 4, 2.2), pk(10000, -3, 0.7, 'HS')],
+  gaming: [pk(80, -2, 0.7, 'LS'), pk(250, -1.5, 1), pk(2000, 2.5, 1.2), pk(4500, 4, 1.5), pk(9000, 2, 0.7, 'HS')],
+  movie: [pk(60, 5, 0.7, 'LS'), pk(300, -1, 1), pk(1500, 2, 1), pk(3500, 1.5, 1.4), pk(10000, 1, 0.7, 'HS')],
+  warm: [pk(120, 3, 0.7, 'LS'), pk(500, 1, 1), pk(3000, -1.5, 1.2), pk(6500, -2.5, 2), pk(9000, -2, 0.7, 'HS')],
+};
+function demoPresets(lang: string | null): DemoPreset[] {
+  const vi = lang === 'vi';
+  return [
+    { name: 'Moondrop Chu 2 (AutoEQ)', description: vi ? 'Mục tiêu: Harman in-ear 2019' : 'Target: Harman in-ear 2019', pregain: -4.2, bands: BANDS.chu2 },
+    { name: 'Gaming', description: vi ? 'Tiếng bước chân rõ, bass gọn' : 'Clear footsteps, tight bass', pregain: -4, bands: BANDS.gaming },
+    { name: vi ? 'Xem phim' : 'Movies', description: vi ? 'Thoại rõ, bass sâu' : 'Clear dialogue, deep bass', pregain: -5, bands: BANDS.movie },
+    { name: vi ? 'Ấm áp' : 'Warm', description: vi ? 'Bớt chói khi nghe lâu' : 'Less harsh for long sessions', pregain: -3, bands: BANDS.warm },
+  ];
+}
 
 async function until(cond: () => boolean, ms = 15000) {
   const end = performance.now() + ms;
   while (!cond() && performance.now() < end) await sleep(50);
 }
 
+/** Ảnh bìa mẫu (tự vẽ, không dùng ảnh bìa thật). */
+const COVER =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".55" stop-color="#c2417a"/><stop offset="1" stop-color="#3b2a8f"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="60" cy="60" r="9" fill="rgba(255,255,255,.85)"/></svg>`,
+  );
+
 export async function runDemo(view: string, lang: string | null) {
   if (lang) setLocale(lang);
+  media.setDemo(
+    { title: 'Funkorama', artist: 'Kevin MacLeod', album: 'Funk', playing: true, app: 'Music', canPrev: true, canNext: true, thumb: COVER },
+    [0.62, 0.55],
+  );
   await presets.whenReady();
   const now = Date.now();
+  const DEMO = demoPresets(lang);
   for (const [i, p] of DEMO.entries()) {
     if (!presets.list.some((x) => x.name === p.name)) await presets.put({ id: newId(), ...p, createdAt: now - i * 864e5, updatedAt: now - i * 864e5, source: 'local' });
   }

@@ -375,5 +375,7 @@
   "aeq.hpPh": "Chọn hoặc tìm tai nghe…",
   "aeq.tgPh": "Chọn hoặc tìm mục tiêu…",
   "aeq.std": "Mục chuẩn",
-  "dev.autoRetry": "App sẽ tự thử đọc lại."
+  "dev.autoRetry": "App sẽ tự thử đọc lại.",
+  "about.releases": "Bản mới",
+  "about.issues": "Báo lỗi / góp ý"
 }

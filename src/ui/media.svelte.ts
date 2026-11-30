@@ -24,7 +24,9 @@ const INFO_MS = 1500;
 const LEVEL_MS = 1000 / 30;
 
 class MediaState {
-  readonly available = isTauri();
+  available = $state(isTauri());
+  /** Chế độ demo (bản dev, chụp ảnh README): dữ liệu giả, không gọi Rust. */
+  private demoMode = false;
   info = $state.raw<MediaInfo | null>(null);
   /** Mức đỉnh [trái, phải], 0..1, đã làm mượt (rơi chậm). */
   level = $state.raw<[number, number]>([0, 0]);
@@ -39,7 +41,7 @@ class MediaState {
 
   /** Gọi khi một ô "Đang phát" xuất hiện; trả hàm huỷ. */
   use(): () => void {
-    if (!this.available) return () => undefined;
+    if (!this.available || this.demoMode) return () => undefined;
     if (this.users++ === 0) {
       document.addEventListener('visibilitychange', this.onVis);
       this.start();
@@ -114,6 +116,14 @@ class MediaState {
       this.busy = false;
       if (this.users > 0 && !document.hidden) this.infoTimer = setTimeout(() => void this.pollInfo(), INFO_MS);
     }
+  }
+
+  /** Chỉ bản dev: hiện ô "Đang phát" với dữ liệu mẫu. */
+  setDemo(info: MediaInfo, level: [number, number]) {
+    this.demoMode = true;
+    this.available = true;
+    this.info = info;
+    this.level = level;
   }
 
   /** Tạm dừng mọi trình phát trên máy (nhớ lại để phát tiếp bằng `resume`). */
