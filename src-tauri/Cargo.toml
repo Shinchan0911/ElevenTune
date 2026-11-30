@@ -1,6 +1,6 @@
 [package]
 name = "eleventune"
-version = "0.1.0"
+version = "0.1.1"
 description = "ElevenTune — điều khiển dongle USB-C chạy firmware JA11"
 authors = ["ElevenTune"]
 license = "MIT"
